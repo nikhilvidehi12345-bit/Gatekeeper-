@@ -1,0 +1,33 @@
+name: Gatekeeper Risk Gate
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+
+jobs:
+  gate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+      - name: Evaluate PR diff
+        run: |
+          node -e '
+            const { execSync } = require("child_process");
+            const { evaluatePullRequest } = require("./risk_gate");
+            const diff = execSync("git diff origin/${{ github.base_ref }}...HEAD", { encoding: "utf8" });
+            const files = execSync("git diff --name-only origin/${{ github.base_ref }}...HEAD", { encoding: "utf8" })
+              .split("\n").filter(Boolean);
+            const res = evaluatePullRequest({
+              repo: "${{ github.repository }}",
+              number: ${{ github.event.pull_request.number }},
+              title: `${{ github.event.pull_request.title }}`,
+              files,
+              diff
+            });
+            console.log(JSON.stringify(res, null, 2));
+            if (res.status === "BLOCK") process.exit(1);
+          '

@@ -1,0 +1,21 @@
+{
+  "name": "gatekeeper-",
+  "version": "1.0.0",
+  "description": "Pre-merge control plane and proof-card ledger for AI coding agents.",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/nikhilvidehi12345-bit/Gatekeeper-.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/nikhilvidehi12345-bit/Gatekeeper-/issues"
+  },
+  "homepage": "https://github.com/nikhilvidehi12345-bit/Gatekeeper-#readme"
+}
